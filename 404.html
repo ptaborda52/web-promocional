@@ -116,19 +116,27 @@
             <li><a href="/contacto.html">Formulario de consulta</a></li>
             <li><a href="/privacidad.html">Política de privacidad</a></li>
             <li><a href="/soluciones.html#totembiz">Totembiz</a></li>
-            <!-- Se completan desde js/site-config.js. Sin datos, quedan ocultos. -->
-            <li hidden><a data-contact-email>Email</a></li>
-            <li hidden><a data-contact-whatsapp>WhatsApp</a></li>
+            <!-- El valor estático es el que ven los rastreadores sin JS;
+                 js/site-config.js sigue siendo la fuente única y main.js resincroniza. -->
+            <li><a data-contact-email href="mailto:contacto@cuantilogic.tech">contacto@cuantilogic.tech</a></li>
+            <li><a data-contact-whatsapp href="https://wa.me/5493512371190?text=Hola%20CuantiLogic%2C%20vengo%20desde%20la%20web%20y%20quiero%20consultar%20por%20un%20proyecto." target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
           </ul>
           <p style="margin-top: 0.9rem;">Respondemos por el mismo medio que nos indiques.</p>
+          <p class="footer-loc">Córdoba, Argentina</p>
         </div>
       </div>
       <div class="footer-bottom">
-        <p>© <span data-year>2026</span> CuantiLogic. Todos los derechos reservados. · <a href="/marca.html">Marca</a></p>
+        <p>© <span data-year>2026</span> CuantiLogic. Todos los derechos reservados.</p>
         <p>Los nombres de productos y marcas mencionados pertenecen a sus respectivos titulares.</p>
       </div>
     </div>
   </footer>
+
+  <a class="wa-float" data-contact-whatsapp href="https://wa.me/5493512371190?text=Hola%20CuantiLogic%2C%20vengo%20desde%20la%20web%20y%20quiero%20consultar%20por%20un%20proyecto." target="_blank"
+     rel="noopener noreferrer" aria-label="Contactar por WhatsApp">
+    <svg aria-hidden="true"><use href="/assets/icons.svg#i-whatsapp"></use></svg>
+    <span class="wa-float__tip" aria-hidden="true">Escribinos por WhatsApp</span>
+  </a>
 
   <script src="/js/site-config.js" defer></script>
   <script src="/js/main.js" defer></script>
