@@ -21,6 +21,140 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "@id": "https://cuantilogic.tech/#organizacion",
+  "name": "CuantiLogic",
+  "url": "https://cuantilogic.tech/",
+  "email": "contacto@cuantilogic.tech",
+  "description": "Estudio de ingeniería de software con base en Córdoba, Argentina. Desarrollo de software a medida, integración entre sistemas, automatización de procesos y datos para PyMEs y comercios.",
+  "areaServed": [
+    {
+      "@type": "City",
+      "name": "Córdoba, Argentina"
+    },
+    {
+      "@type": "Country",
+      "name": "Argentina"
+    }
+  ],
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Córdoba",
+    "addressRegion": "Córdoba",
+    "addressCountry": "AR"
+  },
+  "knowsLanguage": "es-AR",
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "sales",
+    "email": "contacto@cuantilogic.tech",
+    "availableLanguage": "Spanish"
+  },
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Servicios de ingeniería de software",
+    "itemListElement": [
+      {
+        "@type": "OfferCatalog",
+        "name": "El núcleo de la operación",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Software a medida"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "ERP y gestión"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "CRM y seguimiento comercial"
+            }
+          }
+        ]
+      },
+      {
+        "@type": "OfferCatalog",
+        "name": "Que las cosas pasen solas",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Automatización de procesos"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Integración entre sistemas"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Datos, reportes y tableros"
+            }
+          }
+        ]
+      },
+      {
+        "@type": "OfferCatalog",
+        "name": "Vender sin duplicar trabajo",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Comercio electrónico"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Plataformas y portales"
+            }
+          }
+        ]
+      },
+      {
+        "@type": "OfferCatalog",
+        "name": "Lo que ya funciona, mejor",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Mantenimiento y modernización"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Inteligencia artificial aplicada"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
+  </script>
 
   <link rel="stylesheet" href="css/styles.css">
   <script>document.documentElement.classList.add('js');</script>
@@ -369,19 +503,27 @@
             <li><a href="contacto.html">Formulario de consulta</a></li>
             <li><a href="privacidad.html">Política de privacidad</a></li>
             <li><a href="soluciones.html#totembiz">Totembiz</a></li>
-            <!-- Se completan desde js/site-config.js. Sin datos, quedan ocultos. -->
-            <li hidden><a data-contact-email>Email</a></li>
-            <li hidden><a data-contact-whatsapp>WhatsApp</a></li>
+            <!-- El valor estático es el que ven los rastreadores sin JS;
+                 js/site-config.js sigue siendo la fuente única y main.js resincroniza. -->
+            <li><a data-contact-email href="mailto:contacto@cuantilogic.tech">contacto@cuantilogic.tech</a></li>
+            <li><a data-contact-whatsapp href="https://wa.me/5493512371190?text=Hola%20CuantiLogic%2C%20vengo%20desde%20la%20web%20y%20quiero%20consultar%20por%20un%20proyecto." target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
           </ul>
           <p style="margin-top: 0.9rem;">Respondemos por el mismo medio que nos indiques.</p>
+          <p class="footer-loc">Córdoba, Argentina</p>
         </div>
       </div>
       <div class="footer-bottom">
-        <p>© <span data-year>2026</span> CuantiLogic. Todos los derechos reservados. · <a href="marca.html">Marca</a></p>
+        <p>© <span data-year>2026</span> CuantiLogic. Todos los derechos reservados.</p>
         <p>Los nombres de productos y marcas mencionados pertenecen a sus respectivos titulares.</p>
       </div>
     </div>
   </footer>
+
+  <a class="wa-float" data-contact-whatsapp href="https://wa.me/5493512371190?text=Hola%20CuantiLogic%2C%20vengo%20desde%20la%20web%20y%20quiero%20consultar%20por%20un%20proyecto." target="_blank"
+     rel="noopener noreferrer" aria-label="Contactar por WhatsApp">
+    <svg aria-hidden="true"><use href="assets/icons.svg#i-whatsapp"></use></svg>
+    <span class="wa-float__tip" aria-hidden="true">Escribinos por WhatsApp</span>
+  </a>
 
   <script src="js/site-config.js" defer></script>
   <script src="js/main.js" defer></script>

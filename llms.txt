@@ -1,0 +1,61 @@
+# CuantiLogic
+
+> CuantiLogic es un estudio de ingeniería de software con base en **Córdoba, Argentina**. Desarrolla software a medida, integra sistemas, automatiza procesos y construye tableros de datos para PyMEs y comercios, en Córdoba y en el resto de Argentina. El punto de partida es siempre el diagnóstico del proceso real de la empresa, no la tecnología. Contacto: contacto@cuantilogic.tech
+
+## Qué hace CuantiLogic
+
+CuantiLogic resuelve cuatro grupos de problemas de negocio con diez servicios. No es una agencia: es un estudio de ingeniería que analiza primero cómo trabaja la empresa y después propone la solución. No se requiere que el cliente tenga conocimientos técnicos para plantear un problema o pedir un presupuesto.
+
+## Los 4 grupos de soluciones y sus 10 servicios
+
+### 1. El núcleo de la operación
+Sistemas que sostienen el trabajo diario de la empresa.
+- Software a medida
+- ERP y gestión
+- CRM y seguimiento comercial
+
+### 2. Que las cosas pasen solas
+Eliminación del trabajo manual y de la doble carga de datos.
+- Automatización de procesos
+- Integración entre sistemas
+- Datos, reportes y tableros
+
+### 3. Vender sin duplicar trabajo
+Canal de venta digital conectado con la operación.
+- Comercio electrónico
+- Plataformas y portales
+
+### 4. Lo que ya funciona, mejor
+Puesta en valor de sistemas existentes.
+- Mantenimiento y modernización
+- Inteligencia artificial aplicada
+
+## Totembiz
+
+Totembiz es el producto propio de CuantiLogic: una plataforma independiente de **gestión comercial** que reúne **ventas, inventario y administración** en un mismo sistema. Está construida con una arquitectura preparada para seguir evolucionando. Se ofrece como alternativa cuando el problema de la empresa ya está cubierto por un producto estándar, en lugar de requerir un desarrollo a medida.
+
+## Cómo se trabaja
+
+Cinco etapas, cada una con un entregable y un punto de validación:
+1. Diagnóstico
+2. Propuesta
+3. Desarrollo por etapas
+4. Puesta en marcha
+5. Acompañamiento
+
+## Páginas principales
+
+- [Inicio](https://cuantilogic.tech/): propuesta de valor, simulador de flujo automatizado y preguntas frecuentes.
+- [Servicios](https://cuantilogic.tech/servicios.html): los 4 grupos de problemas y los 10 servicios en detalle.
+- [Cómo trabajamos](https://cuantilogic.tech/como-trabajamos.html): las 5 etapas, sus entregables y quién hace qué en cada una.
+- [Soluciones y demostraciones](https://cuantilogic.tech/soluciones.html): cuatro demostraciones interactivas (pedidos, tablero, integración e inventario) con datos ficticios declarados como tales, y la sección de Totembiz.
+- [Nosotros](https://cuantilogic.tech/nosotros.html): criterios de trabajo del estudio.
+- [Contacto](https://cuantilogic.tech/contacto.html): diagnóstico guiado de tres pasos o formulario directo.
+- [Política de privacidad](https://cuantilogic.tech/privacidad.html): tratamiento de datos personales.
+
+## Contacto
+
+- **Email:** contacto@cuantilogic.tech
+- **WhatsApp:** +54 9 351 237-1190
+- **Ubicación:** Córdoba, Argentina
+- **Área de atención:** Córdoba y toda la Argentina; el trabajo se realiza en remoto.

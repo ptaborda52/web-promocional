@@ -12,6 +12,7 @@
   (function aplicarContacto() {
     var email = (CFG.email || '').trim();
     var wa = (CFG.whatsapp || '').trim();
+    var waMsg = (CFG.whatsappMessage || '').trim();
 
     Array.prototype.forEach.call(document.querySelectorAll('[data-contact-email]'), function (el) {
       if (!email) return;
@@ -23,7 +24,9 @@
 
     Array.prototype.forEach.call(document.querySelectorAll('[data-contact-whatsapp]'), function (el) {
       if (!wa) return;
-      el.setAttribute('href', 'https://wa.me/' + wa.replace(/\D/g, ''));
+      var url = 'https://wa.me/' + wa.replace(/\D/g, '');
+      if (waMsg) url += '?text=' + encodeURIComponent(waMsg);
+      el.setAttribute('href', url);
       var li = el.closest('li');
       if (li) li.hidden = false;
     });

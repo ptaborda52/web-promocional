@@ -1,4 +1,35 @@
+# CuantiLogic — https://cuantilogic.tech
+# Rastreo completo permitido para buscadores y para motores de IA.
+
 User-agent: *
+Allow: /
+
+# --- Buscadores ---
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+# --- Motores de IA / búsqueda generativa ---
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
 Allow: /
 
 Sitemap: https://cuantilogic.tech/sitemap.xml

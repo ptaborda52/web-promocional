@@ -10,10 +10,15 @@
    3) formEndpoint → URL que recibe el formulario por POST.
 
    ---------------------------------------------------------------------------
-   ESTADO ACTUAL (2026-11-01)
+   ESTADO ACTUAL (2026-12-02)
    - email: contacto@cuantilogic.tech
    - formEndpoint: Formspree, formulario mljjpnao
-   - whatsapp: SIN DEFINIR — el enlace permanece oculto a propósito.
+   - whatsapp: 5493512371190 (54 9 351 237-1190)
+   - whatsappMessage: texto precargado del enlace wa.me
+
+   Los enlaces de contacto del pie y el botón flotante llevan el valor en el HTML
+   para que los rastreadores que no ejecutan JavaScript también los vean; este
+   archivo sigue siendo la fuente única y main.js los resincroniza al cargar.
 
    El envío usa fetch con FormData y cabecera Accept: application/json,
    que es el modo AJAX documentado por Formspree. No se agregó SDK.
@@ -47,6 +52,7 @@
    ========================================================================== */
 window.CUANTILOGIC = {
   email: 'contacto@cuantilogic.tech',
-  whatsapp: '',
+  whatsapp: '5493512371190',
+  whatsappMessage: 'Hola CuantiLogic, vengo desde la web y quiero consultar por un proyecto.',
   formEndpoint: 'https://formspree.io/f/mljjpnao'
 };

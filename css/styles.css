@@ -5292,12 +5292,179 @@ html.js .reveal[data-delay="5"].is-in {
 
 }
 
+/* ---------- 32b. Subtítulo del h1, FAQ de la Home y WhatsApp ---------- */
+
+/* Subtítulo semántico dentro del único h1 de la Home. */
+.h1-sub {
+  display: block;
+  max-width: 34ch;
+  margin-top: 0.9rem;
+  font-size: clamp(1rem, 1.6vw, 1.28rem);
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+
+/* Descripción estática del simulador: legible sin ejecutar JavaScript. */
+.builder-detail {
+  margin-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+.builder-detail summary {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 0;
+  font-size: 0.98rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--fg);
+  cursor: pointer;
+  list-style: none;
+}
+.builder-detail summary::-webkit-details-marker {
+  display: none;
+}
+.builder-detail summary::after {
+  content: "";
+  width: 12px;
+  height: 12px;
+  margin-left: auto;
+  flex: none;
+  background:
+    linear-gradient(var(--cian), var(--cian)) center / 12px 1.5px no-repeat,
+    linear-gradient(var(--cian), var(--cian)) center / 1.5px 12px no-repeat;
+  transition: transform var(--t-base) var(--ease);
+}
+.builder-detail[open] summary::after {
+  transform: rotate(90deg);
+}
+.builder-detail .small {
+  max-width: 68ch;
+  color: var(--muted);
+}
+
+.tool-list {
+  display: grid;
+  gap: 0;
+  margin: 0.8rem 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+.tool-list li {
+  display: grid;
+  grid-template-columns: 12.5rem minmax(0, 1fr);
+  gap: 1rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+.tool-list li:first-child {
+  border-top: 1px solid var(--line);
+}
+.tool-list b {
+  color: var(--fg);
+  font-weight: 600;
+}
+.tool-list span {
+  color: var(--muted);
+}
+
+.footer-loc {
+  margin-top: 0.5rem;
+  font-size: 0.86rem;
+  letter-spacing: 0.02em;
+  color: var(--muted-2);
+}
+
+/* Botón flotante de WhatsApp: bottom 1.5rem / right 1.5rem / z-index 50. */
+.wa-float {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  border: 1px solid var(--line-cyan);
+  border-radius: 999px;
+  background: var(--cian);
+  color: var(--noche);
+  box-shadow: var(--shadow-sm);
+  transition:
+    transform var(--t-fast) var(--ease),
+    background-color var(--t-fast) var(--ease);
+}
+.wa-float svg {
+  display: block;
+  width: 1.6rem;
+  height: 1.6rem;
+}
+.wa-float:hover,
+.wa-float:focus-visible {
+  background: #3ee3f0;
+  transform: translateY(-2px);
+}
+.wa-float:active {
+  transform: translateY(0);
+}
+
+.wa-float__tip {
+  position: absolute;
+  top: 50%;
+  right: calc(100% + 0.7rem);
+  transform: translateY(-50%);
+  padding: 0.4rem 0.7rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: var(--surface-2);
+  color: var(--fg);
+  font-size: 0.8rem;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--t-fast) var(--ease);
+}
+.wa-float:hover .wa-float__tip,
+.wa-float:focus-visible .wa-float__tip {
+  opacity: 1;
+}
+
+.btn--wa svg {
+  flex: none;
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+@media (max-width: 640px) {
+  .tool-list li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.2rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .wa-float {
+    bottom: 1rem;
+    right: 1rem;
+    width: 3rem;
+    height: 3rem;
+  }
+  .wa-float__tip {
+    display: none;
+  }
+}
+
 /* ---------- 33. Impresión ---------- */
 @media print {
   body::before,
   body::after,
   .nav,
   .footer,
+  .wa-float,
   .cta {
     display: none !important;
   }
