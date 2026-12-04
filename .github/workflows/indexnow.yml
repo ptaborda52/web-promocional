@@ -27,11 +27,18 @@ jobs:
     if: >-
       github.event_name == 'workflow_dispatch' ||
       (github.event.deployment_status.state == 'success' &&
-       github.event.deployment_status.environment == 'github-pages')
+       github.event.deployment.environment == 'github-pages')
     runs-on: ubuntu-latest
     steps:
       - name: Descargar el repo publicado
         uses: actions/checkout@v4
+
+      - name: Mostrar qué recibió el disparo
+        env:
+          EVENTO: ${{ github.event_name }}
+          ESTADO: ${{ github.event.deployment_status.state }}
+          ENTORNO: ${{ github.event.deployment.environment }}
+        run: echo "evento=$EVENTO estado=[$ESTADO] entorno=[$ENTORNO]"
 
       - name: Buscar la clave y comprobar que ya está publicada
         id: clave
