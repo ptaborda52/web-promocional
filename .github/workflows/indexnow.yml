@@ -1,0 +1,101 @@
+name: IndexNow
+
+# El sitio se publica en modo legacy (rama main, raíz): cada push genera un
+# deployment del entorno github-pages. Avisar en deployment_status y no en push
+# garantiza que los buscadores encuentren la página nueva cuando vengan a verla.
+#
+# Se notifica todo el sitemap (8 URLs): IndexNow deduplica y re-rastrea por su
+# cuenta, así no hace falta reconstruir qué archivo cambió en cada despliegue.
+# La clave vive en <clave>.txt en la raíz del sitio; es pública por diseño
+# (ese archivo es la prueba de que controlamos el dominio), por eso no va en un
+# secret y el workflow la descubre leyendo la raíz.
+
+on:
+  deployment_status:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  SITIO: https://cuantilogic.tech
+  HOST: cuantilogic.tech
+
+jobs:
+  avisar:
+    name: Avisar a IndexNow
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.deployment_status.state == 'success' &&
+       github.event.deployment_status.environment == 'github-pages')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el repo publicado
+        uses: actions/checkout@v4
+
+      - name: Buscar la clave y comprobar que ya está publicada
+        id: clave
+        run: |
+          set -uo pipefail
+          archivos=$(ls -1 | grep -E '^[0-9a-f]{32}\.txt$' || true)
+          cantidad=$(printf '%s\n' "$archivos" | grep -c . || true)
+          if [ "$cantidad" != "1" ]; then
+            echo "::error::Se esperaba 1 archivo de clave IndexNow (<clave>.txt en la raiz) y hay $cantidad"
+            exit 1
+          fi
+          archivo=$(printf '%s\n' "$archivos" | head -1)
+          clave=${archivo%.txt}
+          publicada=$(curl -fsS "$SITIO/$archivo" | tr -d '[:space:]')
+          if [ "$publicada" != "$clave" ]; then
+            echo "::error::La clave publicada en $SITIO/$archivo no coincide con la del repo"
+            exit 1
+          fi
+          echo "archivo=$archivo" >> "$GITHUB_OUTPUT"
+          echo "clave=$clave" >> "$GITHUB_OUTPUT"
+          echo "Clave IndexNow verificada en $SITIO/$archivo"
+
+      - name: Armar el pedido con las URLs del sitemap
+        env:
+          ARCHIVO: ${{ steps.clave.outputs.archivo }}
+          CLAVE: ${{ steps.clave.outputs.clave }}
+        run: |
+          python3 - <<'PY'
+          import json, os, xml.etree.ElementTree as ET
+
+          ns = {'s': 'http://www.sitemaps.org/schemas/sitemap/0.9'}
+          raiz = ET.parse('sitemap.xml').getroot()
+          urls = [e.text.strip() for e in raiz.findall('.//s:url/s:loc', ns)]
+          if not urls:
+              raise SystemExit('::error::El sitemap no tiene ninguna URL')
+          pedido = {
+              'host': os.environ['HOST'],
+              'key': os.environ['CLAVE'],
+              'keyLocation': os.environ['SITIO'] + '/' + os.environ['ARCHIVO'],
+              'urlList': urls,
+          }
+          with open('pedido.json', 'w', encoding='utf-8') as f:
+              json.dump(pedido, f)
+          print('URLs a notificar: %d' % len(urls))
+          for u in urls:
+              print(' - ' + u)
+          PY
+
+      - name: Notificar a IndexNow
+        run: |
+          set -uo pipefail
+          total=$(python3 -c 'import json;print(len(json.load(open("pedido.json"))["urlList"]))')
+          codigo=$(curl -s -o respuesta.txt -w '%{http_code}' \
+            -X POST 'https://api.indexnow.org/indexnow' \
+            -H 'Content-Type: application/json; charset=utf-8' \
+            --data-binary @pedido.json)
+          echo "Respuesta HTTP: $codigo"
+          echo "Cuerpo: $(cat respuesta.txt)"
+          {
+            echo "### IndexNow"
+            echo "- Estado HTTP: \`$codigo\`"
+            echo "- URLs notificadas: $total"
+          } >> "$GITHUB_STEP_SUMMARY"
+          case "$codigo" in
+            200|202) echo "IndexNow acepto la notificacion" ;;
+            *) echo "::error::IndexNow respondio $codigo"; exit 1 ;;
+          esac
