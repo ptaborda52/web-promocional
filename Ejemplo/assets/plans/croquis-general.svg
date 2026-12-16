@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 760" role="img" aria-label="Croquis general del complejo en corte: tres niveles sobre el jardín">
+  <style>
+    .cl-lbl{fill:rgba(248,250,252,.92);font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:13px;font-weight:600}
+    .cl-sub{fill:rgba(248,250,252,.55);font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:11px;font-weight:400}
+    .cl-gold{fill:#C9A66B}.cl-sage{fill:#9DC3AA}
+  </style>
+
+  <!-- cielo -->
+  <rect width="520" height="760" rx="14" fill="#0B1324"/>
+  <rect x="14" y="14" width="492" height="732" rx="12" fill="none" stroke="rgba(255,255,255,.14)"/>
+
+  <!-- rooftop -->
+  <rect x="60" y="46" width="400" height="86" rx="8" fill="rgba(201,166,107,.12)" stroke="rgba(201,166,107,.45)"/>
+  <text x="260" y="82" class="cl-lbl cl-gold" text-anchor="middle">Rooftop</text>
+  <text x="260" y="104" class="cl-sub" text-anchor="middle">Estar vidriado · terraza 360°</text>
+
+  <!-- planta alta -->
+  <rect x="60" y="152" width="400" height="118" rx="8" fill="rgba(107,142,120,.12)" stroke="rgba(107,142,120,.45)"/>
+  <text x="260" y="188" class="cl-lbl cl-sage" text-anchor="middle">Planta Alta</text>
+  <text x="260" y="210" class="cl-sub" text-anchor="middle">Segunda suite · vestidor · 3ª habitación</text>
+  <g stroke="rgba(248,250,252,.3)" stroke-width="1.4">
+    <path d="M420 250 v-72 M432 250 v-64 M444 250 v-56 M456 250 v-48"/>
+  </g>
+
+  <!-- planta baja -->
+  <rect x="60" y="290" width="400" height="140" rx="8" fill="rgba(248,250,252,.05)" stroke="rgba(255,255,255,.2)"/>
+  <text x="260" y="326" class="cl-lbl" text-anchor="middle">Planta Baja</text>
+  <text x="260" y="348" class="cl-sub" text-anchor="middle">Cocina · comedor · living · suite · galería</text>
+  <rect x="84" y="366" width="352" height="44" rx="6" fill="none" stroke="rgba(107,142,120,.55)" stroke-dasharray="5 5"/>
+  <text x="260" y="394" class="cl-sub" text-anchor="middle">Galería · 4 reposeras</text>
+
+  <!-- pileta -->
+  <rect x="60" y="452" width="400" height="74" rx="8" fill="#1E3A5F" stroke="rgba(74,127,181,.6)"/>
+  <g stroke="rgba(74,127,181,.55)" stroke-width="1.2" fill="none">
+    <path d="M60 478 q25 -10 50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0"/>
+    <path d="M60 502 q25 -10 50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0"/>
+  </g>
+  <text x="260" y="497" class="cl-lbl" text-anchor="middle">Pileta</text>
+
+  <!-- parque -->
+  <rect x="60" y="548" width="400" height="150" rx="8" fill="#16301F" stroke="rgba(47,90,60,.6)"/>
+  <g fill="rgba(47,90,60,.9)">
+    <circle cx="110" cy="588" r="9"/><circle cx="170" cy="618" r="9"/><circle cx="230" cy="582" r="9"/>
+    <circle cx="290" cy="626" r="9"/><circle cx="350" cy="590" r="9"/><circle cx="410" cy="622" r="9"/>
+    <circle cx="140" cy="662" r="9"/><circle cx="260" cy="668" r="9"/><circle cx="380" cy="664" r="9"/>
+  </g>
+  <text x="260" y="632" class="cl-lbl cl-sage" text-anchor="middle">Parque / Espacio Verde</text>
+
+  <!-- acceso -->
+  <g stroke="rgba(201,166,107,.8)" stroke-width="2" fill="none" stroke-linecap="round">
+    <path d="M44 430 v-28"/>
+    <path d="M56 430 v-20"/>
+  </g>
+  <text x="30" y="452" class="cl-sub" text-anchor="middle">Acceso</text>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 460" role="img" aria-label="Plano esquemático del rooftop">
+  <style>
+    .fp-lbl{fill:rgba(248,250,252,.92);font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:13px;font-weight:600}
+    .fp-sub{fill:rgba(248,250,252,.55);font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:11px;font-weight:400}
+    .fp-gold{fill:#C9A66B}.fp-sage{fill:#9DC3AA}.fp-blue{fill:#A9CDF0}.fp-green{fill:#A9DFBC}
+  </style>
+  <rect x="10" y="10" width="740" height="440" rx="10" fill="#0B1324" stroke="rgba(255,255,255,.14)"/>
+  <rect x="24" y="24" width="712" height="412" rx="8" fill="rgba(248,250,252,.04)" stroke="rgba(255,255,255,.18)"/>
+  <rect x="40" y="40" width="330" height="180" rx="6" fill="rgba(107,142,120,.14)" stroke="rgba(107,142,120,.55)"/>
+  <text x="205" y="112" class="fp-lbl fp-sage" text-anchor="middle">Terraza panorámica</text>
+  <text x="205" y="132" class="fp-sub" text-anchor="middle">Abierta · vistas 360°</text>
+  <g stroke="rgba(201,166,107,.45)" fill="none" stroke-width="1.4">
+    <circle cx="120" cy="186" r="11"/><circle cx="205" cy="192" r="11"/><circle cx="290" cy="184" r="11"/>
+  </g>
+  <text x="205" y="206" class="fp-sub" text-anchor="middle">Jardineras</text>
+  <rect x="388" y="40" width="332" height="180" rx="6" fill="rgba(201,166,107,.12)" stroke="rgba(201,166,107,.5)"/>
+  <text x="554" y="112" class="fp-lbl fp-gold" text-anchor="middle">Estar vidriado</text>
+  <text x="554" y="132" class="fp-sub" text-anchor="middle">En altura</text>
+  <rect x="388" y="236" width="332" height="86" rx="6" fill="rgba(248,250,252,.07)" stroke="rgba(255,255,255,.2)"/>
+  <text x="554" y="284" class="fp-lbl" text-anchor="middle">Vajillero</text>
+  <rect x="40" y="236" width="330" height="186" rx="6" fill="rgba(248,250,252,.05)" stroke="rgba(255,255,255,.16)"/>
+  <g stroke="rgba(248,250,252,.3)" stroke-width="1.4">
+    <path d="M60 410 v-150 M80 410 v-142 M100 410 v-134 M120 410 v-126"/>
+  </g>
+  <text x="250" y="330" class="fp-lbl" text-anchor="middle">Escalera desde Planta Alta</text>
+  <text x="250" y="350" class="fp-sub" text-anchor="middle">Acceso interior directo</text>
+</svg>

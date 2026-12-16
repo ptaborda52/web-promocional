@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 460" role="img" aria-label="Plano esquemático de la planta alta">
+  <style>
+    .fp-lbl{fill:rgba(248,250,252,.92);font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:13px;font-weight:600}
+    .fp-sub{fill:rgba(248,250,252,.55);font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:11px;font-weight:400}
+    .fp-gold{fill:#C9A66B}.fp-sage{fill:#9DC3AA}.fp-blue{fill:#A9CDF0}.fp-green{fill:#A9DFBC}
+  </style>
+  <rect x="10" y="10" width="740" height="440" rx="10" fill="#0B1324" stroke="rgba(255,255,255,.14)"/>
+  <rect x="24" y="24" width="712" height="412" rx="8" fill="rgba(248,250,252,.045)" stroke="rgba(255,255,255,.18)"/>
+  <rect x="40" y="40" width="300" height="180" rx="6" fill="rgba(201,166,107,.13)" stroke="rgba(201,166,107,.5)"/>
+  <text x="190" y="110" class="fp-lbl fp-gold" text-anchor="middle">Segunda Suite</text>
+  <text x="190" y="130" class="fp-sub" text-anchor="middle">Cama King</text>
+  <text x="190" y="186" class="fp-sub" text-anchor="middle">Balcón francés</text>
+  <rect x="352" y="40" width="164" height="180" rx="6" fill="rgba(201,166,107,.10)" stroke="rgba(201,166,107,.42)"/>
+  <text x="434" y="110" class="fp-lbl fp-gold" text-anchor="middle">Baño en suite</text>
+  <text x="434" y="130" class="fp-sub" text-anchor="middle">Bañera exenta</text>
+  <rect x="528" y="40" width="192" height="180" rx="6" fill="rgba(107,142,120,.14)" stroke="rgba(107,142,120,.5)"/>
+  <text x="624" y="110" class="fp-lbl fp-sage" text-anchor="middle">Vestidor</text>
+  <text x="624" y="130" class="fp-sub" text-anchor="middle">Independiente</text>
+  <text x="624" y="186" class="fp-sub" text-anchor="middle">Portón de lamas</text>
+  <rect x="40" y="236" width="300" height="184" rx="6" fill="rgba(107,142,120,.13)" stroke="rgba(107,142,120,.5)"/>
+  <text x="190" y="316" class="fp-lbl fp-sage" text-anchor="middle">3ª Habitación</text>
+  <text x="190" y="336" class="fp-sub" text-anchor="middle">Twin / Home Office</text>
+  <text x="190" y="390" class="fp-sub" text-anchor="middle">Balcón francés · A/C</text>
+  <rect x="352" y="236" width="164" height="90" rx="6" fill="rgba(248,250,252,.07)" stroke="rgba(255,255,255,.2)"/>
+  <text x="434" y="286" class="fp-lbl" text-anchor="middle">Balcón</text>
+  <rect x="352" y="338" width="164" height="82" rx="6" fill="rgba(248,250,252,.06)" stroke="rgba(255,255,255,.18)"/>
+  <text x="434" y="384" class="fp-lbl" text-anchor="middle">Pasillo</text>
+  <rect x="528" y="236" width="192" height="184" rx="6" fill="rgba(248,250,252,.08)" stroke="rgba(255,255,255,.22)"/>
+  <g stroke="rgba(248,250,252,.35)" stroke-width="1.4">
+    <path d="M544 410 v-160 M560 410 v-150 M576 410 v-140 M592 410 v-130"/>
+  </g>
+  <text x="660" y="330" class="fp-lbl" text-anchor="middle">Escalera con LED</text>
+  <text x="660" y="350" class="fp-sub" text-anchor="middle">Al Rooftop</text>
+</svg>

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 460" role="img" aria-label="Mapa esquemático de la zona y accesos">
+  <style>
+    .mz-lbl{fill:rgba(248,250,252,.92);font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:13px;font-weight:600}
+    .mz-sub{fill:rgba(248,250,252,.55);font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:11px;font-weight:400}
+    .mz-gold{fill:#C9A66B}.mz-sage{fill:#9DC3AA}.mz-blue{fill:#A9CDF0}
+  </style>
+
+  <rect x="10" y="10" width="740" height="440" rx="10" fill="#0B1324" stroke="rgba(255,255,255,.14)"/>
+
+  <!-- costa -->
+  <path d="M520 10 q-70 90 -30 170 t-20 180 q-40 80 -10 90 h250 V10 Z" fill="#1E3A5F" opacity=".55"/>
+  <path d="M520 10 q-70 90 -30 170 t-20 180 q-40 80 -10 90" fill="none" stroke="#4A7FB5" stroke-width="1.6" opacity=".8"/>
+  <text x="650" y="250" class="mz-sub mz-blue" text-anchor="middle">Playa</text>
+
+  <!-- rutas -->
+  <g stroke="rgba(248,250,252,.16)" stroke-width="16" fill="none" stroke-linecap="round">
+    <path d="M40 250 H640"/>
+    <path d="M300 40 V430"/>
+  </g>
+  <g stroke="rgba(201,166,107,.28)" stroke-width="2" fill="none" stroke-dasharray="8 8">
+    <path d="M300 250 L470 120"/>
+    <path d="M300 250 L180 120"/>
+    <path d="M300 250 L300 400"/>
+  </g>
+
+  <!--pins -->
+  <g>
+    <circle cx="300" cy="250" r="16" fill="rgba(201,166,107,.18)" stroke="rgba(201,166,107,.8)"/>
+    <circle cx="300" cy="250" r="6" fill="#C9A66B"/>
+    <text x="300" y="292" class="mz-lbl mz-gold" text-anchor="middle">Villa Blanca</text>
+  </g>
+  <g>
+    <circle cx="470" cy="120" r="11" fill="rgba(107,142,120,.16)" stroke="rgba(107,142,120,.7)"/>
+    <text x="470" y="100" class="mz-sub mz-sage" text-anchor="middle">Restaurantes y súper</text>
+    <text x="470" y="152" class="mz-sub" text-anchor="middle">5 min</text>
+  </g>
+  <g>
+    <circle cx="180" cy="120" r="11" fill="rgba(169,205,240,.16)" stroke="rgba(169,205,240,.7)"/>
+    <text x="180" y="100" class="mz-sub mz-blue" text-anchor="middle">Centro y playa</text>
+    <text x="180" y="152" class="mz-sub" text-anchor="middle">10 min</text>
+  </g>
+  <g>
+    <circle cx="300" cy="400" r="11" fill="rgba(248,250,252,.1)" stroke="rgba(248,250,252,.4)"/>
+    <text x="300" y="382" class="mz-sub" text-anchor="middle">Aeropuerto</text>
+    <text x="300" y="432" class="mz-sub" text-anchor="middle">25 min</text>
+  </g>
+
+  <text x="40" y="46" class="mz-lbl">Zona y accesos</text>
+  <text x="40" y="70" class="mz-sub">Distancias aproximadas desde el complejo</text>
+</svg>
