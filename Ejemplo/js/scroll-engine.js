@@ -80,8 +80,13 @@
       ('ontouchstart' in global) ||
       (global.navigator && global.navigator.maxTouchPoints > 0)
     );
-    var isPortrait = !!(global.matchMedia && global.matchMedia('(orientation: portrait) and (max-width: 820px)').matches);
-    var isMobileWidth = !!(global.matchMedia && global.matchMedia('(max-width: 900px)').matches);
+    var isPortrait = false;
+    var isMobileWidth = false;
+    function detectEnv() {
+      isPortrait = !!(global.matchMedia && global.matchMedia('(orientation: portrait) and (max-width: 900px)').matches);
+      isMobileWidth = !!(global.matchMedia && global.matchMedia('(max-width: 900px)').matches);
+    }
+    detectEnv();
     var conn = global.navigator && (global.navigator.connection || global.navigator.mozConnection || global.navigator.webkitConnection);
     var isSlowNet = !!(conn && (conn.saveData || /^(slow-2g|2g|3g)$/.test(conn.effectiveType || '')));
 
@@ -126,8 +131,8 @@
     if (!video) {
       video = document.createElement('video');
       video.id = 'tour-video';
-      video.className = 'sw-video';
     }
+    video.classList.add('sw-video');
 
     var posterUrl = resolveUrl(selected.poster, BASE);
     var srcUrl = resolveUrl(selected.src, BASE);
@@ -403,8 +408,17 @@
     var proxy = { p: 0 };
     var st = null;
 
+    function syncStageMetrics() {
+      var tbH = topbar ? Math.round(topbar.getBoundingClientRect().height) : 58;
+      var stRect = stage.getBoundingClientRect();
+      container.style.setProperty('--sw-topbar-h', tbH + 'px');
+      container.style.setProperty('--sw-stage-top', Math.round(stRect.top) + 'px');
+      container.style.setProperty('--sw-stage-h', Math.round(stRect.height) + 'px');
+      container.style.setProperty('--sw-stage-bottom', Math.round(stRect.bottom) + 'px');
+    }
+
     video.addEventListener('loadedmetadata', function () {
-      syncMetadata(); render(); if (st) st.refresh();
+      syncMetadata(); syncStageMetrics(); render(); if (st) st.refresh();
     });
     video.addEventListener('loadeddata', function () { syncMetadata(); render(); });
     video.addEventListener('canplay', function () { syncMetadata(); });
@@ -504,6 +518,7 @@
           }
           pill.el.style.setProperty('--pin-x', ax.toFixed(2) + '%');
           pill.el.style.setProperty('--pin-y', ay.toFixed(2) + '%');
+          pill.el.style.setProperty('--pin-y-num', (ay / 100).toFixed(4));
           pill.el.classList.toggle('is-right', ax <= 64);
           pill.el.classList.toggle('is-left', ax > 64);
         }
@@ -566,7 +581,9 @@
       hotlayer.style.opacity = (1 - fadeProgress).toFixed(3);
       route.style.opacity = past ? '0' : '1';
       route.style.pointerEvents = past ? 'none' : 'auto';
-      hint.style.opacity = past ? '0' : clamp(1 - y / (0.45 * global.innerHeight)).toFixed(3);
+      var hintOp = (past || proxy.p > 0.02) ? 0 : clamp(1 - y / (0.32 * global.innerHeight));
+      hint.style.opacity = hintOp.toFixed(3);
+      hint.style.pointerEvents = hintOp > 0.2 ? 'auto' : 'none';
     }
 
     function render() {
@@ -576,6 +593,11 @@
 
     function applyTransition(card, kind, pr, op) {
       if (reduce) { card.style.transform = 'none'; card.style.filter = 'none'; return; }
+      if (isPortrait || isMobileWidth) {
+        card.style.transform = 'translateY(' + ((1 - op) * 14).toFixed(1) + 'px)';
+        card.style.filter = 'none';
+        return;
+      }
       var t = clamp(pr);
       switch (kind) {
         case 'slide-up':
@@ -609,7 +631,10 @@
     }
 
     /* ─────────────────────── layout & navigation ─────────────────────── */
-    function layout() { track.style.height = Math.round(SCREENS * global.innerHeight) + 'px'; }
+    function layout() {
+      track.style.height = Math.round(SCREENS * global.innerHeight) + 'px';
+      syncStageMetrics();
+    }
 
     function jumpTo(i) {
       var c = CH[i];
@@ -660,7 +685,33 @@
       if (isTouch && Math.abs(w - lastW) <= 20 && port === lastPortrait) return;
       lastW = w;
       lastPortrait = port;
+      detectEnv();
+      var next = selectSource();
+      if (next.variant !== activeVariant && next.src) {
+        var prevTime = proxy.p * duration;
+        activeVariant = next.variant;
+        container.dataset.swVariant = activeVariant;
+        video.dataset.variant = activeVariant;
+        var np = resolveUrl(next.poster, BASE);
+        var ns = resolveUrl(next.src, BASE);
+        if (np) video.setAttribute('poster', np);
+        if (ns && video.src !== ns) {
+          ready = false;
+          video.addEventListener('loadedmetadata', function onSwap() {
+            video.removeEventListener('loadedmetadata', onSwap);
+            syncMetadata();
+            if (ready && prevTime > 0) {
+              try { video.currentTime = clamp(prevTime / Math.max(duration, 1)) * duration; } catch (e) {}
+            }
+            syncStageMetrics();
+            render();
+          });
+          video.src = ns;
+          video.load();
+        }
+      }
       layout();
+      syncStageMetrics();
       render();
       if (global.ScrollTrigger) global.ScrollTrigger.refresh();
     }
@@ -668,9 +719,14 @@
     global.addEventListener('orientationchange', onResize);
     global.addEventListener('load', function () {
       layout();
+      syncStageMetrics();
       render();
       if (global.ScrollTrigger) global.ScrollTrigger.refresh();
     });
+
+    if (global.requestAnimationFrame) {
+      global.requestAnimationFrame(function () { syncStageMetrics(); });
+    }
 
     /* iOS necesita un gesto antes de pintar un video muteado */
     var userReady = false;
