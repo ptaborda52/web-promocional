@@ -140,8 +140,14 @@ img{max-width:100%;display:block;}
   gap:6px;width:100%;aspect-ratio:320/420;min-height:0;
 }
 .pbplan--compact{
-  display:flex;flex-direction:column;gap:6px;width:100%;aspect-ratio:16/10;min-height:0;
-  border:1px solid rgba(255,255,255,.18);border-radius:14px;background:rgba(248,250,252,.045);padding:8px;
+  display:grid;grid-template-rows:1fr auto;gap:8px;width:100%;aspect-ratio:320/248;min-height:0;
+  border:0;border-radius:0;background:transparent;padding:0;
+}
+.pborient{
+  display:flex;align-items:center;justify-content:center;gap:8px;padding:7px 12px;
+  border-radius:10px;border:1px dashed rgba(var(--gold-rgb),.32);
+  background:rgba(var(--ink-deep-rgb),.45);color:rgba(248,250,252,.64);
+  font-size:.73rem;letter-spacing:.08em;text-transform:uppercase;text-align:center;
 }
 .pbcell--stack{display:grid;grid-template-rows:1fr 1fr;gap:6px;min-width:0;min-height:0;}
 .pbhouse{
@@ -196,7 +202,7 @@ img{max-width:100%;display:block;}
 .pbroom--blue .pbroom__name{color:#A9CDF0;}
 .pbroom--green .pbroom__name{color:#A9DFBC;}
 
-.pbroom--escalera{gap:6px;padding:6px 3px;}
+.pbroom--escalera{gap:6px;padding:6px 3px;border:1.5px dashed rgba(var(--gold-rgb),.62);background:rgba(var(--gold-rgb),.08);}
 .pbroom--escalera .pbroom__name{font-size:11.5px;}
 .pbroom--escalera .pbroom__sub{font-size:10px;}
 .pbroom__steps{
@@ -329,7 +335,7 @@ img{max-width:100%;display:block;}
 .media__reelplay:hover .media__reelicon{transform:scale(1.07);border-color:var(--gold);}
 .media__reelicon svg{width:22px;height:22px;margin-left:2px;}
 .media__reelmute{
-  position:absolute;top:12px;right:12px;z-index:2;width:36px;height:36px;border-radius:50%;
+  position:absolute;bottom:12px;right:12px;z-index:2;width:36px;height:36px;border-radius:50%;
   display:grid;place-items:center;border:1px solid rgba(255,255,255,.2);
   background:rgba(10,12,16,.78);color:var(--bone);cursor:pointer;transition:background .2s,border-color .2s;
 }
@@ -499,6 +505,10 @@ img{max-width:100%;display:block;}
   .metric{padding:16px 14px;}
   .spec-grid--3{grid-template-columns:1fr;}
   .pbplan{aspect-ratio:300/430;gap:5px;}
+  .pbplan--compact{aspect-ratio:300/258;gap:6px;}
+  .pborient{font-size:.64rem;padding:6px 8px;letter-spacing:.05em;}
+  .pbroom__thumb{padding:2px 5px 2px 2px;font-size:8.5px;gap:3px;white-space:nowrap;}
+  .pbroom__thumb img{width:16px;height:12px;}
   .pbhouse{gap:5px;padding:5px;}
   .pbband{gap:5px;}
   .pbroom{padding:5px 4px;}

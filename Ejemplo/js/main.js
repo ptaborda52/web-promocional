@@ -352,6 +352,12 @@
         plan.appendChild(band);
       }
     });
+    if (pb.orientacion) {
+      var orient = el('div', 'pborient');
+      orient.setAttribute('aria-hidden', 'true');
+      orient.textContent = pb.orientacion;
+      plan.appendChild(orient);
+    }
     return plan;
   }
 

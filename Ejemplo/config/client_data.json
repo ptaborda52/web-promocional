@@ -539,8 +539,8 @@
         "poster": "assets/images/poster-reel-1.webp",
         "posterFallback": "assets/images/poster-reel-1.jpg",
         "titulo": "Paz, Naturaleza & Confort",
-        "duracion": "0:27",
-        "copy": "Respirá calma en un refugio privado rodeado de verde, pileta y suites luminosas."
+        "duracion": "0:26",
+        "copy": "Voz calma y sonidos de naturaleza: refugio privado con parque arbolado, pileta y baño spa."
       },
       {
         "id": "reel-2",
@@ -549,7 +549,7 @@
         "posterFallback": "assets/images/poster-reel-2.jpg",
         "titulo": "20% OFF · Lunes a Jueves",
         "duracion": "0:24",
-        "copy": "Oportunidad entre semana reservando directo (no válido para fines de semana largos)."
+        "copy": "Edición dinámica con último llamado entre semana (no válido para fines de semana largos)."
       },
       {
         "id": "reel-3",
@@ -557,8 +557,8 @@
         "poster": "assets/images/poster-reel-3.webp",
         "posterFallback": "assets/images/poster-reel-3.jpg",
         "titulo": "Calma + 15% OFF Directo",
-        "duracion": "0:27",
-        "copy": "Naturaleza, rooftop 360° y 15% off en 4 noches o más fuera de feriados largos."
+        "duracion": "0:25",
+        "copy": "Naturaleza + beat drop 15% off directo en estadías de 4+ noches fuera de feriados largos."
       }
     ]
   },
@@ -675,13 +675,13 @@
           "gridKey": "plantaAlta",
           "etiqueta": "Planta Alta",
           "tipo": "grid",
-          "relacion": "16/10",
+          "relacion": "320/248",
           "titulo": "Planta Alta",
-          "bajada": "Dos suites con luz natural, salida al balcón francés y un vestidor independiente.",
+          "bajada": "Arriba de la misma planta: el cajón de escalera sube en el mismo sector hacia dos suites luminosas y balcón al jardín.",
           "lista": [
             {
               "ambiente": "escalera",
-              "texto": "Escalera iluminada con LED cálido"
+              "texto": "Escalera en el mismo eje vertical (PB ↔ Rooftop)"
             },
             {
               "ambiente": "suite2",
@@ -723,7 +723,7 @@
             },
             {
               "ambiente": "balcon",
-              "texto": "Balcón francés y circulación superior"
+              "texto": "Balcón francés y circulación al frente"
             }
           ]
         },
@@ -732,29 +732,29 @@
           "gridKey": "rooftop",
           "etiqueta": "Rooftop",
           "tipo": "grid",
-          "relacion": "16/10",
+          "relacion": "320/248",
           "titulo": "Rooftop",
-          "bajada": "La última planta abierta al cielo: estar vidriado y terraza panorámica para disfrutar el atardecer.",
+          "bajada": "La última planta sobre la misma huella constructiva: llegada directa por escalera al estar vidriado y la terraza al jardín.",
           "lista": [
+            {
+              "ambiente": "escalera",
+              "texto": "Llegada directa de la escalera en el mismo eje"
+            },
             {
               "ambiente": "estar",
               "texto": "Estar vidriado en altura"
-            },
-            {
-              "ambiente": "terraza",
-              "texto": "Terraza abierta con vistas 360°"
             },
             {
               "ambiente": "vajillero",
               "texto": "Vajillero y barra de copas"
             },
             {
-              "ambiente": "jardineras",
-              "texto": "Jardineras con aromáticas en la terraza"
+              "ambiente": "terraza",
+              "texto": "Terraza abierta con vistas 360°"
             },
             {
-              "ambiente": "escalera",
-              "texto": "Acceso directo desde escalera interior"
+              "ambiente": "terraza",
+              "texto": "Jardineras con aromáticas hacia la pileta"
             }
           ]
         }
@@ -1090,24 +1090,19 @@
     "plantaAlta": {
       "id": "pa",
       "compact": true,
+      "orientacion": "↓ Frente · Vista hacia Galería, Pileta 8 × 4 m y Parque",
       "franjas": [
         {
           "id": "pa-top",
-          "clase": "pa-top",
-          "altura": 50,
+          "clase": "top",
+          "casa": true,
+          "altura": 44,
           "columnas": [
-            {
-              "ambiente": "suite2",
-              "nombre": "Segunda Suite",
-              "sub": "Cama King · Balcón",
-              "ancho": 38,
-              "tono": "gold"
-            },
             {
               "ambiente": "banosuite2",
               "nombre": "Baño en suite",
               "sub": "Bañera exenta",
-              "ancho": 30,
+              "ancho": 22,
               "tono": "gold",
               "modal": {
                 "title": "Baño Suite Planta Alta",
@@ -1122,24 +1117,42 @@
               }
             },
             {
+              "ambiente": "pasillo",
+              "nombre": "Pasillo",
+              "sub": "Distribución",
+              "ancho": 33,
+              "tono": "neutro"
+            },
+            {
+              "ambiente": "escalera",
+              "nombre": "Escalera",
+              "nombreCorto": "Esc.",
+              "sub": "PB ↔ Rooftop",
+              "subCorto": "PB ↔ RF",
+              "ancho": 12,
+              "tono": "neutro",
+              "icono": "escalera"
+            },
+            {
               "ambiente": "vestidor",
               "nombre": "Vestidor",
               "sub": "Independiente",
-              "ancho": 32,
+              "ancho": 33,
               "tono": "sage"
             }
           ]
         },
         {
-          "id": "pa-bot",
-          "clase": "pa-bot",
-          "altura": 50,
+          "id": "pa-main",
+          "clase": "main",
+          "casa": true,
+          "altura": 41,
           "columnas": [
             {
               "ambiente": "hab3",
               "nombre": "3ª Habitación",
               "sub": "Twin / Home Office",
-              "ancho": 38,
+              "ancho": 55,
               "tono": "sage",
               "modal": {
                 "title": "3ª Habitación / Home Office — Planta Alta",
@@ -1154,31 +1167,27 @@
               }
             },
             {
-              "ambiente": "balcon",
-              "ancho": 28,
-              "apilada": true,
-              "mitades": [
-                {
-                  "ambiente": "balcon",
-                  "nombre": "Balcón",
-                  "sub": "Vista jardín",
-                  "tono": "neutro"
-                },
-                {
-                  "ambiente": "escalera",
-                  "nombre": "Pasillo",
-                  "sub": "Distribución",
-                  "tono": "neutro"
-                }
-              ]
-            },
+              "ambiente": "suite2",
+              "nombre": "Segunda Suite",
+              "sub": "Cama King · Balcón",
+              "ancho": 45,
+              "tono": "gold"
+            }
+          ]
+        },
+        {
+          "id": "pa-balcon",
+          "clase": "galeria",
+          "casa": true,
+          "altura": 15,
+          "columnas": [
             {
-              "ambiente": "escalera",
-              "nombre": "Escalera LED",
-              "sub": "Al Rooftop",
-              "ancho": 34,
+              "ambiente": "balcon",
+              "nombre": "Balcón francés",
+              "sub": "Vista al jardín y pileta",
+              "ancho": 100,
               "tono": "neutro",
-              "icono": "escalera"
+              "fila": true
             }
           ]
         }
@@ -1187,48 +1196,53 @@
     "rooftop": {
       "id": "rf",
       "compact": true,
+      "orientacion": "↓ Frente · Vista hacia Galería, Pileta 8 × 4 m y Parque",
       "franjas": [
         {
           "id": "rf-top",
-          "clase": "rf-top",
-          "altura": 54,
+          "clase": "top",
+          "casa": true,
+          "altura": 44,
           "columnas": [
-            {
-              "ambiente": "terraza",
-              "nombre": "Terraza panorámica",
-              "sub": "Abierta · vistas 360°",
-              "ancho": 52,
-              "tono": "sage",
-              "jardineras": true
-            },
             {
               "ambiente": "estar",
               "nombre": "Estar vidriado",
-              "sub": "En altura",
-              "ancho": 48,
+              "sub": "Lounge en altura",
+              "ancho": 55,
               "tono": "gold"
-            }
-          ]
-        },
-        {
-          "id": "rf-bot",
-          "clase": "rf-bot",
-          "altura": 46,
-          "columnas": [
+            },
             {
               "ambiente": "escalera",
               "nombre": "Escalera",
-              "sub": "Acceso desde P. Alta",
-              "ancho": 52,
+              "nombreCorto": "Esc.",
+              "sub": "Desde P. Alta",
+              "subCorto": "P. Alta",
+              "ancho": 12,
               "tono": "neutro",
               "icono": "escalera"
             },
             {
               "ambiente": "vajillero",
               "nombre": "Vajillero",
-              "sub": "Copas y guardado",
-              "ancho": 48,
+              "sub": "Barra y copas",
+              "ancho": 33,
               "tono": "neutro"
+            }
+          ]
+        },
+        {
+          "id": "rf-terraza",
+          "clase": "main",
+          "casa": true,
+          "altura": 56,
+          "columnas": [
+            {
+              "ambiente": "terraza",
+              "nombre": "Terraza panorámica",
+              "sub": "Abierta · vistas 360°",
+              "ancho": 100,
+              "tono": "sage",
+              "jardineras": true
             }
           ]
         }
