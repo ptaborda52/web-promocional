@@ -269,12 +269,46 @@
       menuBtns.push(mb);
 
       (c.hotspots || []).forEach(function (h) {
-        var pill = el('button', 'sw-pill');
-        pill.type = 'button';
-        pill.innerHTML = '<span class="sw-pill__plus">+</span><span>' + esc(h.label) + '</span>';
-        pill.addEventListener('click', function (ev) { ev.stopPropagation(); openModal(h.modal); });
-        hotlayer.appendChild(pill);
-        pills.push({ el: pill, h: h, ci: i });
+        var thumbSrc = h.thumb || (h.modal && (h.modal.imageMobile || h.modal.image));
+        var hasAnchor = Array.isArray(h.anchor) && h.anchor.length > 0;
+        if (hasAnchor || thumbSrc) {
+          var pin = el('div', 'sw-pin');
+          var beacon = el('button', 'sw-pin__beacon');
+          beacon.type = 'button';
+          beacon.setAttribute('aria-label', (h.doorHint ? h.doorHint + ' — ' : '') + (h.label || 'Ver ambiente'));
+          beacon.innerHTML = '<span class="sw-pin__ring"></span><span class="sw-pin__core"></span>';
+
+          var cardBtn = el('button', 'sw-pin__card');
+          cardBtn.type = 'button';
+          cardBtn.innerHTML =
+            (thumbSrc
+              ? '<span class="sw-pin__thumb"><img src="' + esc(resolveUrl(thumbSrc, BASE)) + '" alt="" loading="eager" />' +
+                '<span class="sw-pin__zoom" aria-hidden="true">' +
+                  '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14zm.5-7H9v2H7v1h2v2h1v-2h2V9h-2V7z"/></svg>' +
+                '</span></span>'
+              : '') +
+            '<span class="sw-pin__meta">' +
+              '<span class="sw-pin__tag">' + esc(h.doorHint || config.modalEyebrow || 'Ambiente oculto') + '</span>' +
+              '<strong class="sw-pin__title">' + esc(h.label || 'Ver foto') + '</strong>' +
+              '<span class="sw-pin__cta">Tocá para ampliar ↗</span>' +
+            '</span>';
+
+          var openIt = function (ev) { ev.stopPropagation(); openModal(h.modal); };
+          beacon.addEventListener('click', openIt);
+          cardBtn.addEventListener('click', openIt);
+
+          pin.appendChild(beacon);
+          pin.appendChild(cardBtn);
+          hotlayer.appendChild(pin);
+          pills.push({ el: pin, isPin: true, h: h, ci: i });
+        } else {
+          var pill = el('button', 'sw-pill');
+          pill.type = 'button';
+          pill.innerHTML = '<span class="sw-pill__plus">+</span><span>' + esc(h.label) + '</span>';
+          pill.addEventListener('click', function (ev) { ev.stopPropagation(); openModal(h.modal); });
+          hotlayer.appendChild(pill);
+          pills.push({ el: pill, isPin: false, h: h, ci: i });
+        }
       });
     });
 
@@ -441,20 +475,41 @@
         applyTransition(copyEls[n], cc.transition, pp, op);
       }
 
-      /* píldoras de hotspots */
+      /* píldoras / pins espaciales de hotspots */
       for (var p = 0; p < pills.length; p++) {
         var pill = pills[p];
         var vis = 0;
         if (pill.ci === i) {
           var a = pill.h.from, b = pill.h.to;
-          var fade = 0.5;
+          var fade = 0.45;
           var hIn = smooth((time - a) / fade);
           var hOut = smooth((b - time) / fade);
           vis = Math.min(hIn, hOut);
         }
+        if (pill.isPin && pill.h.anchor && pill.h.anchor.length) {
+          var ptsA = pill.h.anchor;
+          var ax = ptsA[0].x, ay = ptsA[0].y;
+          if (time >= ptsA[ptsA.length - 1].t) {
+            ax = ptsA[ptsA.length - 1].x; ay = ptsA[ptsA.length - 1].y;
+          } else if (time > ptsA[0].t) {
+            for (var ka = 0; ka < ptsA.length - 1; ka++) {
+              if (time >= ptsA[ka].t && time <= ptsA[ka + 1].t) {
+                var spanA = ptsA[ka + 1].t - ptsA[ka].t;
+                var fracA = spanA > 0 ? smooth((time - ptsA[ka].t) / spanA) : 0;
+                ax = ptsA[ka].x + (ptsA[ka + 1].x - ptsA[ka].x) * fracA;
+                ay = ptsA[ka].y + (ptsA[ka + 1].y - ptsA[ka].y) * fracA;
+                break;
+              }
+            }
+          }
+          pill.el.style.setProperty('--pin-x', ax.toFixed(2) + '%');
+          pill.el.style.setProperty('--pin-y', ay.toFixed(2) + '%');
+          pill.el.classList.toggle('is-right', ax <= 64);
+          pill.el.classList.toggle('is-left', ax > 64);
+        }
         pill.el.style.opacity = vis.toFixed(3);
-        pill.el.style.pointerEvents = vis > 0.5 ? 'auto' : 'none';
-        pill.el.classList.toggle('is-on', vis > 0.5);
+        pill.el.style.pointerEvents = vis > 0.45 ? 'auto' : 'none';
+        pill.el.classList.toggle('is-on', vis > 0.45);
       }
 
       /* velo oscuro interpolado por tiempo de video */
@@ -491,15 +546,32 @@
       }
     }
 
-    function render() {
-      applyTime(proxy.p);
+    function getUsableScroll() {
+      return Math.max(1, (track.offsetHeight || (SCREENS * global.innerHeight)) - global.innerHeight);
+    }
+
+    function getVideoSpan() {
+      return Math.max(1, getUsableScroll() * 0.82);
+    }
+
+    function syncChrome() {
       var y = global.scrollY || 0;
-      var max = track.offsetHeight || 1;
-      barFill.style.transform = 'scaleX(' + clamp(y / max).toFixed(4) + ')';
-      var past = y > max;
+      var usable = getUsableScroll();
+      barFill.style.transform = 'scaleX(' + clamp(y / usable).toFixed(4) + ')';
+      var past = y > usable;
+      // Al salir del hold final hacia #nocturno, desvanecer suave copylayer para evitar solapamientos
+      var fadeProgress = y <= usable ? 0 : clamp((y - usable) / (0.28 * global.innerHeight));
+      copylayer.style.opacity = (1 - fadeProgress).toFixed(3);
+      copylayer.style.pointerEvents = fadeProgress > 0.65 ? 'none' : 'none';
+      hotlayer.style.opacity = (1 - fadeProgress).toFixed(3);
       route.style.opacity = past ? '0' : '1';
       route.style.pointerEvents = past ? 'none' : 'auto';
       hint.style.opacity = past ? '0' : clamp(1 - y / (0.45 * global.innerHeight)).toFixed(3);
+    }
+
+    function render() {
+      applyTime(proxy.p);
+      syncChrome();
     }
 
     function applyTransition(card, kind, pr, op) {
@@ -537,15 +609,17 @@
     }
 
     /* ─────────────────────── layout & navigation ─────────────────────── */
-    function layout() { track.style.height = (SCREENS * global.innerHeight) + 'px'; }
+    function layout() { track.style.height = Math.round(SCREENS * global.innerHeight) + 'px'; }
 
     function jumpTo(i) {
       var c = CH[i];
       if (!c) return;
       var span = Math.max(c.videoEnd - c.videoStart, 0.001);
-      var t = c.videoStart + Math.min(2, span * 0.35);
+      var t = (i === CH.length - 1)
+        ? Math.min(duration, c.videoStart + span * 0.72)
+        : (c.videoStart + Math.min(2, span * 0.35));
       var top = track.getBoundingClientRect().top + global.scrollY;
-      var y = top + (t / Math.max(duration, 0.001)) * track.offsetHeight;
+      var y = top + (t / Math.max(duration, 0.001)) * getVideoSpan();
       global.scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
     }
 
@@ -561,7 +635,7 @@
         scrollTrigger: {
           trigger: track,
           start: 'top top',
-          end: function () { return '+=' + track.offsetHeight; },
+          end: function () { return '+=' + getVideoSpan(); },
           scrub: reduce ? true : 0.5,
           invalidateOnRefresh: true,
           onUpdate: render,
@@ -569,10 +643,10 @@
         }
       });
       st = global.ScrollTrigger.getAll().filter(function (x) { return x.trigger === track; })[0] || null;
+      global.addEventListener('scroll', syncChrome, { passive: true });
     } else {
       var onScroll = function () {
-        var max = track.offsetHeight || 1;
-        proxy.p = clamp((global.scrollY || 0) / max);
+        proxy.p = clamp((global.scrollY || 0) / getVideoSpan());
         render();
       };
       global.addEventListener('scroll', onScroll, { passive: true });
@@ -621,6 +695,7 @@
       source: function () { return video.currentSrc || video.src; },
       chapters: CH,
       setProgress: function (p) { proxy.p = clamp(p); render(); },
+      openModal: openModal,
       destroy: function () { instance.destroy(); }
     };
 
@@ -633,6 +708,7 @@
         if (tween && tween.kill) tween.kill();
         global.removeEventListener('resize', onResize);
         global.removeEventListener('orientationchange', onResize);
+        global.removeEventListener('scroll', syncChrome);
         document.removeEventListener('pointerdown', onPointerDown);
         document.removeEventListener('click', onDocClick);
         document.removeEventListener('keydown', onMenuKey);

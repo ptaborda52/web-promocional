@@ -108,7 +108,7 @@ window.CLIENT_DATA = {
     "poster": "assets/images/poster-hero.webp",
     "posterFallback": "assets/images/poster-hero.jpg",
     "duracion": 60.97,
-    "scrollScreens": 6,
+    "scrollScreens": 7,
     "alternativas": {
       "mobile": {
         "src": "assets/video/villa-tour-mobile.mp4",
@@ -165,25 +165,6 @@ window.CLIENT_DATA = {
           "Doble horno empotrado",
           "Heladera de doble puerta",
           "Vajilla completa"
-        ],
-        "hotspots": [
-          {
-            "id": "h-toilette",
-            "label": "Ver Toilette de Recepción",
-            "from": 8.8,
-            "to": 11,
-            "modal": {
-              "title": "Toilette de Recepción — Planta Baja",
-              "image": "assets/images/toilette.webp",
-              "imageMobile": "assets/images/toilette-800.webp",
-              "imageFallback": "assets/images/toilette.jpg",
-              "specs": [
-                "Bacha flotante de mármol veteado",
-                "Grifería negro mate",
-                "Espejo circular retroiluminado"
-              ]
-            }
-          }
         ]
       },
       {
@@ -204,6 +185,44 @@ window.CLIENT_DATA = {
           "Smart TV 4K",
           "Doble aire acondicionado split",
           "Fibra óptica 300 Mbps"
+        ],
+        "hotspots": [
+          {
+            "id": "h-toilette",
+            "label": "Toilette de Recepción",
+            "doorHint": "Puerta al fondo → Toilette",
+            "thumb": "assets/images/toilette-800.webp",
+            "from": 11.8,
+            "to": 14.8,
+            "anchor": [
+              {
+                "t": 11.8,
+                "x": 52,
+                "y": 50
+              },
+              {
+                "t": 13,
+                "x": 48,
+                "y": 52
+              },
+              {
+                "t": 14.4,
+                "x": 45,
+                "y": 52
+              }
+            ],
+            "modal": {
+              "title": "Toilette de Recepción — Planta Baja",
+              "image": "assets/images/toilette.webp",
+              "imageMobile": "assets/images/toilette-800.webp",
+              "imageFallback": "assets/images/toilette.jpg",
+              "specs": [
+                "Bacha flotante de mármol veteado",
+                "Grifería negro mate",
+                "Espejo circular retroiluminado"
+              ]
+            }
+          }
         ]
       },
       {
@@ -228,9 +247,28 @@ window.CLIENT_DATA = {
         "hotspots": [
           {
             "id": "h-master-bath",
-            "label": "Ver Baño Master Suite",
-            "from": 16.4,
-            "to": 21,
+            "label": "Baño Master Suite",
+            "doorHint": "Puerta izquierda → Baño",
+            "thumb": "assets/images/bano-master-800.webp",
+            "from": 15.6,
+            "to": 18.4,
+            "anchor": [
+              {
+                "t": 15.6,
+                "x": 26,
+                "y": 45
+              },
+              {
+                "t": 16.4,
+                "x": 29,
+                "y": 44
+              },
+              {
+                "t": 17.6,
+                "x": 36,
+                "y": 44
+              }
+            ],
             "modal": {
               "title": "Baño Master Suite — Planta Baja",
               "image": "assets/images/bano-master.webp",
@@ -267,9 +305,28 @@ window.CLIENT_DATA = {
         "hotspots": [
           {
             "id": "h-bano-pa",
-            "label": "Ver Baño con Bañera",
-            "from": 33,
-            "to": 37,
+            "label": "Baño con Bañera",
+            "doorHint": "Acceso izquierdo → Baño",
+            "thumb": "assets/images/bano-suite2-800.webp",
+            "from": 33.2,
+            "to": 36.8,
+            "anchor": [
+              {
+                "t": 33.2,
+                "x": 28,
+                "y": 52
+              },
+              {
+                "t": 34.5,
+                "x": 24,
+                "y": 52
+              },
+              {
+                "t": 36.2,
+                "x": 25,
+                "y": 50
+              }
+            ],
             "modal": {
               "title": "Baño Suite Planta Alta",
               "image": "assets/images/bano-suite2.webp",
@@ -284,9 +341,28 @@ window.CLIENT_DATA = {
           },
           {
             "id": "h-hab3",
-            "label": "Ver 3ª Habitación / Home Office",
-            "from": 37.5,
-            "to": 42,
+            "label": "3ª Habitación / Home Office",
+            "doorHint": "Puerta derecha → 3ª Suite",
+            "thumb": "assets/images/habitacion-3-800.webp",
+            "from": 38.2,
+            "to": 41.4,
+            "anchor": [
+              {
+                "t": 38.2,
+                "x": 68,
+                "y": 49
+              },
+              {
+                "t": 39.8,
+                "x": 74,
+                "y": 50
+              },
+              {
+                "t": 40.8,
+                "x": 76,
+                "y": 50
+              }
+            ],
             "modal": {
               "title": "3ª Habitación / Home Office — Planta Alta",
               "image": "assets/images/habitacion-3.webp",
@@ -305,7 +381,7 @@ window.CLIENT_DATA = {
         "id": "rooftop",
         "label": "Rooftop",
         "videoStart": 44,
-        "videoEnd": 54,
+        "videoEnd": 52.5,
         "accent": "#6B8E78",
         "transition": "veil",
         "overlayEnter": 0.08,
@@ -353,11 +429,11 @@ window.CLIENT_DATA = {
       {
         "id": "cierre",
         "label": "Reserva",
-        "videoStart": 54,
+        "videoStart": 52.5,
         "videoEnd": 60.9,
         "accent": "#C9A66B",
         "transition": "scale",
-        "overlayEnter": 0.18,
+        "overlayEnter": 0.05,
         "overlayExit": 1,
         "layout": "center",
         "eyebrow": "Reserva directa · sin comisiones",
@@ -365,6 +441,20 @@ window.CLIENT_DATA = {
         "body": "Hablemos de tus fechas. Cotizá en el momento y reservá directo con el propietario.",
         "price": "auto",
         "priceUnit": "/ noche",
+        "veil": [
+          {
+            "t": 52.5,
+            "o": 0.08
+          },
+          {
+            "t": 54,
+            "o": 0.4
+          },
+          {
+            "t": 60.97,
+            "o": 0.48
+          }
+        ],
         "cta": {
           "primary": {
             "label": "Ver ficha completa y cotizar ↓",
@@ -437,44 +527,45 @@ window.CLIENT_DATA = {
     "enabled": true,
     "kicker": "Recorrido audiovisual",
     "titulo": "Viví el predio antes de llegar",
-    "bajada": "Mirá el recorrido aéreo completo y tres clips verticales pensados para experimentar cada ambiente desde tu celular.",
+    "bajada": "Mirá el recorrido completo con relato guiado, música serena y naturaleza, más tres anuncios pensados para tu próxima escapada.",
     "largo": {
-      "tipo": "youtube",
-      "youtubeId": "M7lc1UVf-VE",
-      "fallbackSrc": "assets/video/villa-tour-mobile.mp4",
+      "tipo": "video",
+      "src": "assets/video/villa-tour-relato.mp4",
+      "youtubeId": null,
+      "fallbackSrc": "assets/video/villa-tour-relato.mp4",
       "poster": "assets/images/poster-hero.webp",
       "posterFallback": "assets/images/poster-hero.jpg",
-      "titulo": "Recorrido completo por el complejo",
+      "titulo": "Recorrido guiado por Villa Blanca",
       "duracion": "01:01",
-      "copy": "Vuelo con dron e interiorismo continuo por cocina, suites, piscina y rooftop."
+      "copy": "Relato femenino rioplatense, música tranquila y sonidos de la naturaleza por los tres niveles."
     },
     "verticales": [
       {
         "id": "reel-1",
-        "src": "assets/video/reels/reel-1-llegada.mp4",
-        "poster": "assets/images/poster-hero-portrait.webp",
-        "posterFallback": "assets/images/poster-hero-portrait.jpg",
-        "titulo": "Llegada & Arquitectura",
-        "duracion": "0:10",
-        "copy": "Acceso principal, jardines y espacios comunes."
+        "src": "assets/video/reels/reel-1-descanso.mp4",
+        "poster": "assets/images/poster-reel-1.webp",
+        "posterFallback": "assets/images/poster-reel-1.jpg",
+        "titulo": "Paz, Naturaleza & Confort",
+        "duracion": "0:27",
+        "copy": "Respirá calma en un refugio privado rodeado de verde, pileta y suites luminosas."
       },
       {
         "id": "reel-2",
-        "src": "assets/video/reels/reel-2-suite.mp4",
-        "poster": "assets/images/poster-master-portrait.webp",
-        "posterFallback": "assets/images/poster-master-portrait.jpg",
-        "titulo": "Master Suite & Pileta",
-        "duracion": "0:10",
-        "copy": "Salida directa al deck y suite principal en planta baja."
+        "src": "assets/video/reels/reel-2-descuento.mp4",
+        "poster": "assets/images/poster-reel-2.webp",
+        "posterFallback": "assets/images/poster-reel-2.jpg",
+        "titulo": "20% OFF · Lunes a Jueves",
+        "duracion": "0:24",
+        "copy": "Oportunidad entre semana reservando directo (no válido para fines de semana largos)."
       },
       {
         "id": "reel-3",
-        "src": "assets/video/reels/reel-3-rooftop.mp4",
-        "poster": "assets/images/poster-rooftop-portrait.webp",
-        "posterFallback": "assets/images/poster-rooftop-portrait.jpg",
-        "titulo": "Atardecer en el Rooftop",
-        "duracion": "0:10",
-        "copy": "Estar vidriado en altura y terraza panorámica 360°."
+        "src": "assets/video/reels/reel-3-combinado.mp4",
+        "poster": "assets/images/poster-reel-3.webp",
+        "posterFallback": "assets/images/poster-reel-3.jpg",
+        "titulo": "Calma + 15% OFF Directo",
+        "duracion": "0:27",
+        "copy": "Naturaleza, rooftop 360° y 15% off en 4 noches o más fuera de feriados largos."
       }
     ]
   },
@@ -511,10 +602,11 @@ window.CLIENT_DATA = {
       "enabled": true,
       "kicker": "La casa en tres niveles",
       "titulo": "Plano interactivo",
-      "bajada": "Elegí un nivel para ver cómo se distribuyen los ambientes, los metros y las vistas.",
+      "bajada": "Elegí un nivel y tocá cualquier ambiente para ver cómo se distribuyen los espacios o abrir fotos de interiores ocultos.",
       "niveles": [
         {
           "id": "pb",
+          "gridKey": "plantaBaja",
           "etiqueta": "Planta Baja",
           "tipo": "grid",
           "relacion": "320/420",
@@ -543,11 +635,33 @@ window.CLIENT_DATA = {
             },
             {
               "ambiente": "toilette",
-              "texto": "Toilette de recepción con mármol veteado"
+              "texto": "Toilette de recepción con mármol veteado",
+              "modal": {
+                "title": "Toilette de Recepción — Planta Baja",
+                "image": "assets/images/toilette.webp",
+                "imageMobile": "assets/images/toilette-800.webp",
+                "imageFallback": "assets/images/toilette.jpg",
+                "specs": [
+                  "Bacha flotante de mármol veteado",
+                  "Grifería negro mate",
+                  "Espejo circular retroiluminado"
+                ]
+              }
             },
             {
               "ambiente": "vestidor",
-              "texto": "Vestidor independiente y baño en suite"
+              "texto": "Vestidor independiente y baño en suite",
+              "modal": {
+                "title": "Baño Master Suite — Planta Baja",
+                "image": "assets/images/bano-master.webp",
+                "imageMobile": "assets/images/bano-master-800.webp",
+                "imageFallback": "assets/images/bano-master.jpg",
+                "specs": [
+                  "Doble bacha de mármol",
+                  "Ducha lluvia con mampara de vidrio",
+                  "Iluminación LED indirecta y ventana alta esmerilada"
+                ]
+              }
             },
             {
               "ambiente": "habitacion",
@@ -565,12 +679,12 @@ window.CLIENT_DATA = {
         },
         {
           "id": "pa",
+          "gridKey": "plantaAlta",
           "etiqueta": "Planta Alta",
-          "tipo": "svg",
-          "imagen": "assets/plans/planta-alta.svg",
-          "alt": "Plano esquemático de la planta alta",
+          "tipo": "grid",
+          "relacion": "16/10",
           "titulo": "Planta Alta",
-          "bajada": "Dos ambientes más con luz de mañana, salida al exterior y un vestidor que trabaja como dressing room.",
+          "bajada": "Dos suites con luz natural, salida al balcón francés y un vestidor independiente.",
           "lista": [
             {
               "ambiente": "escalera",
@@ -581,39 +695,53 @@ window.CLIENT_DATA = {
               "texto": "Segunda Suite King con balcón francés"
             },
             {
-              "ambiente": "postigos",
-              "texto": "Postigos de oscurecimiento total"
-            },
-            {
               "ambiente": "vestidor",
-              "texto": "Vestidor independiente"
+              "texto": "Vestidor independiente con portón de lamas"
             },
             {
               "ambiente": "banosuite2",
-              "texto": "Baño en suite con bañera exenta ovalada"
+              "texto": "Baño en suite con bañera exenta ovalada",
+              "modal": {
+                "title": "Baño Suite Planta Alta",
+                "image": "assets/images/bano-suite2.webp",
+                "imageMobile": "assets/images/bano-suite2-800.webp",
+                "imageFallback": "assets/images/bano-suite2.jpg",
+                "specs": [
+                  "Bañera exenta ovalada",
+                  "Grifería de pie negro mate",
+                  "Postigos de madera y luz natural"
+                ]
+              }
             },
             {
               "ambiente": "hab3",
-              "texto": "3ª Habitación Twin / Home Office"
-            },
-            {
-              "ambiente": "escritorio",
-              "texto": "Escritorio de roble con silla ergonómica"
+              "texto": "3ª Habitación Twin / Home Office",
+              "modal": {
+                "title": "3ª Habitación / Home Office — Planta Alta",
+                "image": "assets/images/habitacion-3.webp",
+                "imageMobile": "assets/images/habitacion-3-800.webp",
+                "imageFallback": "assets/images/habitacion-3.jpg",
+                "specs": [
+                  "Dos camas Twin (o King a pedido)",
+                  "Escritorio de roble con silla ergonómica",
+                  "Balcón francés y A/C split"
+                ]
+              }
             },
             {
               "ambiente": "balcon",
-              "texto": "Balcón francés y A/C split"
+              "texto": "Balcón francés y circulación superior"
             }
           ]
         },
         {
           "id": "rf",
+          "gridKey": "rooftop",
           "etiqueta": "Rooftop",
-          "tipo": "svg",
-          "imagen": "assets/plans/rooftop.svg",
-          "alt": "Plano esquemático del rooftop",
+          "tipo": "grid",
+          "relacion": "16/10",
           "titulo": "Rooftop",
-          "bajada": "La última planta, abierta al cielo: un estar vidriado para las horas frescas y una terraza para el atardecer.",
+          "bajada": "La última planta abierta al cielo: estar vidriado y terraza panorámica para disfrutar el atardecer.",
           "lista": [
             {
               "ambiente": "estar",
@@ -625,19 +753,15 @@ window.CLIENT_DATA = {
             },
             {
               "ambiente": "vajillero",
-              "texto": "Vajillero y rinsing de copas"
+              "texto": "Vajillero y barra de copas"
             },
             {
               "ambiente": "jardineras",
               "texto": "Jardineras con aromáticas en la terraza"
             },
             {
-              "ambiente": "acceso",
-              "texto": "Acceso directo desde la escalera interior"
-            },
-            {
-              "ambiente": "atardecer",
-              "texto": "El mejor lugar de la casa para el atardecer"
+              "ambiente": "escalera",
+              "texto": "Acceso directo desde escalera interior"
             }
           ]
         }
@@ -819,7 +943,18 @@ window.CLIENT_DATA = {
               "nombre": "Toilette",
               "sub": "Recepción",
               "ancho": 22,
-              "tono": "neutro"
+              "tono": "neutro",
+              "modal": {
+                "title": "Toilette de Recepción — Planta Baja",
+                "image": "assets/images/toilette.webp",
+                "imageMobile": "assets/images/toilette-800.webp",
+                "imageFallback": "assets/images/toilette.jpg",
+                "specs": [
+                  "Bacha flotante de mármol veteado",
+                  "Grifería negro mate",
+                  "Espejo circular retroiluminado"
+                ]
+              }
             },
             {
               "ambiente": "living",
@@ -843,7 +978,18 @@ window.CLIENT_DATA = {
               "nombre": "Vestidor y Baño",
               "sub": "En suite",
               "ancho": 33,
-              "tono": "sage"
+              "tono": "sage",
+              "modal": {
+                "title": "Baño Master Suite — Planta Baja",
+                "image": "assets/images/bano-master.webp",
+                "imageMobile": "assets/images/bano-master-800.webp",
+                "imageFallback": "assets/images/bano-master.jpg",
+                "specs": [
+                  "Doble bacha de mármol",
+                  "Ducha lluvia con mampara de vidrio",
+                  "Iluminación LED indirecta y ventana alta esmerilada"
+                ]
+              }
             }
           ]
         },
@@ -943,6 +1089,153 @@ window.CLIENT_DATA = {
               "ancho": 100,
               "tono": "green",
               "textura": "verde"
+            }
+          ]
+        }
+      ]
+    },
+    "plantaAlta": {
+      "id": "pa",
+      "compact": true,
+      "franjas": [
+        {
+          "id": "pa-top",
+          "clase": "pa-top",
+          "altura": 50,
+          "columnas": [
+            {
+              "ambiente": "suite2",
+              "nombre": "Segunda Suite",
+              "sub": "Cama King · Balcón",
+              "ancho": 38,
+              "tono": "gold"
+            },
+            {
+              "ambiente": "banosuite2",
+              "nombre": "Baño en suite",
+              "sub": "Bañera exenta",
+              "ancho": 30,
+              "tono": "gold",
+              "modal": {
+                "title": "Baño Suite Planta Alta",
+                "image": "assets/images/bano-suite2.webp",
+                "imageMobile": "assets/images/bano-suite2-800.webp",
+                "imageFallback": "assets/images/bano-suite2.jpg",
+                "specs": [
+                  "Bañera exenta ovalada",
+                  "Grifería de pie negro mate",
+                  "Postigos de madera y luz natural"
+                ]
+              }
+            },
+            {
+              "ambiente": "vestidor",
+              "nombre": "Vestidor",
+              "sub": "Independiente",
+              "ancho": 32,
+              "tono": "sage"
+            }
+          ]
+        },
+        {
+          "id": "pa-bot",
+          "clase": "pa-bot",
+          "altura": 50,
+          "columnas": [
+            {
+              "ambiente": "hab3",
+              "nombre": "3ª Habitación",
+              "sub": "Twin / Home Office",
+              "ancho": 38,
+              "tono": "sage",
+              "modal": {
+                "title": "3ª Habitación / Home Office — Planta Alta",
+                "image": "assets/images/habitacion-3.webp",
+                "imageMobile": "assets/images/habitacion-3-800.webp",
+                "imageFallback": "assets/images/habitacion-3.jpg",
+                "specs": [
+                  "Dos camas Twin (o King a pedido)",
+                  "Escritorio de roble con silla ergonómica",
+                  "Balcón francés y A/C split"
+                ]
+              }
+            },
+            {
+              "ambiente": "balcon",
+              "ancho": 28,
+              "apilada": true,
+              "mitades": [
+                {
+                  "ambiente": "balcon",
+                  "nombre": "Balcón",
+                  "sub": "Vista jardín",
+                  "tono": "neutro"
+                },
+                {
+                  "ambiente": "escalera",
+                  "nombre": "Pasillo",
+                  "sub": "Distribución",
+                  "tono": "neutro"
+                }
+              ]
+            },
+            {
+              "ambiente": "escalera",
+              "nombre": "Escalera LED",
+              "sub": "Al Rooftop",
+              "ancho": 34,
+              "tono": "neutro",
+              "icono": "escalera"
+            }
+          ]
+        }
+      ]
+    },
+    "rooftop": {
+      "id": "rf",
+      "compact": true,
+      "franjas": [
+        {
+          "id": "rf-top",
+          "clase": "rf-top",
+          "altura": 54,
+          "columnas": [
+            {
+              "ambiente": "terraza",
+              "nombre": "Terraza panorámica",
+              "sub": "Abierta · vistas 360°",
+              "ancho": 52,
+              "tono": "sage",
+              "jardineras": true
+            },
+            {
+              "ambiente": "estar",
+              "nombre": "Estar vidriado",
+              "sub": "En altura",
+              "ancho": 48,
+              "tono": "gold"
+            }
+          ]
+        },
+        {
+          "id": "rf-bot",
+          "clase": "rf-bot",
+          "altura": 46,
+          "columnas": [
+            {
+              "ambiente": "escalera",
+              "nombre": "Escalera",
+              "sub": "Acceso desde P. Alta",
+              "ancho": 52,
+              "tono": "neutro",
+              "icono": "escalera"
+            },
+            {
+              "ambiente": "vajillero",
+              "nombre": "Vajillero",
+              "sub": "Copas y guardado",
+              "ancho": 48,
+              "tono": "neutro"
             }
           ]
         }

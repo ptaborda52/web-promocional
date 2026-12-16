@@ -299,8 +299,16 @@
             '<h3 class="plan__title">' + esc(n.titulo || n.etiqueta) + '</h3>' +
             '<p class="plan__lead">' + esc(n.bajada || '') + '</p>' +
             '<ul class="checklist">' +
-              (n.lista || []).map(function (it) {
-                return '<li' + (it.ambiente ? ' data-room="' + esc(it.ambiente) + '"' : '') + '>' + esc(it.texto) + '</li>';
+              (n.lista || []).map(function (it, idx) {
+                var thumb = it.modal && (it.modal.imageMobile || it.modal.image);
+                var btnHtml = it.modal
+                  ? '<button type="button" class="plan__photo-btn" data-plan-idx="' + esc(n.id) + '" data-item-idx="' + idx + '">' +
+                      (thumb ? '<img src="' + esc(thumb) + '" alt="" loading="lazy" />' : '') +
+                      '<span>Ver foto ↗</span>' +
+                    '</button>'
+                  : '';
+                return '<li' + (it.modal ? ' class="has-photo"' : '') + (it.ambiente ? ' data-room="' + esc(it.ambiente) + '"' : '') + '>' +
+                  '<span>' + esc(it.texto) + '</span>' + btnHtml + '</li>';
               }).join('') +
             '</ul>' +
           '</div>' +
@@ -309,18 +317,20 @@
     html += '</div>';
     sec.innerHTML = html;
 
-    var grid = d.planos && d.planos.plantaBaja;
-    if (grid) {
-      var host = $('#viz-' + grid.id);
-      if (host) host.appendChild(buildPlanGrid(grid, ui));
-    }
+    (p.niveles || []).forEach(function (n) {
+      if (n.tipo !== 'grid' || !d.planos) return;
+      var grid = d.planos[n.gridKey] || (n.id === 'pb' ? d.planos.plantaBaja : d.planos[n.id]);
+      if (!grid) return;
+      var host = $('#viz-' + n.id);
+      if (host) host.appendChild(buildPlanGrid(grid, n, ui));
+    });
   }
 
-  function buildPlanGrid(pb, ui) {
-    var plan = el('div', 'pbplan');
+  function buildPlanGrid(pb, levelCfg, ui) {
+    var plan = el('div', pb.compact ? 'pbplan pbplan--compact' : 'pbplan');
     plan.setAttribute('role', 'group');
-    plan.setAttribute('aria-label', (ui && ui.ariaPlantaBaja) || 'Plano interactivo de la planta baja');
-    var rel = d_plano_relacion(pb);
+    plan.setAttribute('aria-label', (levelCfg && levelCfg.titulo) || (ui && ui.ariaPlantaBaja) || 'Plano interactivo');
+    var rel = (levelCfg && levelCfg.relacion) || d_plano_relacion(pb);
     if (rel) plan.style.aspectRatio = rel;
     if (pb.filasRaiz) plan.style.gridTemplateRows = pb.filasRaiz;
 
@@ -354,7 +364,7 @@
 
   function buildRoom(c) {
     if (c.mitades && c.mitades.length) {
-      var cell = el('div', 'pbcell pbcell--split');
+      var cell = el('div', c.apilada ? 'pbcell pbcell--stack' : 'pbcell pbcell--split');
       c.mitades.forEach(function (m) { cell.appendChild(buildRoom(m)); });
       return cell;
     }
@@ -364,10 +374,15 @@
     if (c.textura === 'verde') room.classList.add('pbroom--parque');
     if (c.icono === 'escalera') room.classList.add('pbroom--escalera');
     if (c.icono === 'puerta') room.classList.add('pbroom--puerta');
+    if (c.modal) {
+      room.classList.add('pbroom--hasmodal');
+      room._modalData = c.modal;
+      room.setAttribute('data-has-modal', '1');
+    }
     room.setAttribute('data-room', c.ambiente || '');
     room.setAttribute('tabindex', '0');
     room.setAttribute('role', 'button');
-    room.setAttribute('aria-label', (c.nombre || '') + (c.sub ? ' — ' + c.sub : ''));
+    room.setAttribute('aria-label', (c.nombre || '') + (c.sub ? ' — ' + c.sub : '') + (c.modal ? ' (clic para ver foto)' : ''));
 
     var inner = el('span', 'pbroom__inner' + (c.fila ? ' pbroom__inner--row' : ''));
     if (c.icono === 'escalera') {
@@ -379,6 +394,14 @@
     var name = el('span', 'pbroom__name', altLabel(c.nombre, c.nombreCorto));
     inner.appendChild(name);
     if (c.sub) inner.appendChild(el('span', 'pbroom__sub', altLabel(c.sub, c.subCorto)));
+    if (c.jardineras) {
+      inner.appendChild(el('span', 'pbroom__planters', '<i></i><i></i><i></i>'));
+    }
+    if (c.modal) {
+      var th = c.modal.imageMobile || c.modal.image;
+      inner.appendChild(el('span', 'pbroom__thumb',
+        (th ? '<img src="' + esc(th) + '" alt="" loading="lazy" />' : '') + '<span>Ver foto ↗</span>'));
+    }
     room.appendChild(inner);
     return room;
   }
@@ -619,9 +642,21 @@
         if (v.paused) {
           pauseLong();
           pauseReels(v);
+          v.muted = false;
+          card.classList.add('is-unmuted');
+          if (muteBtn) muteBtn.setAttribute('aria-pressed', 'true');
           var pr = v.play();
           setPlayingState(true);
-          if (pr && pr.catch) pr.catch(function () {});
+          if (pr && pr.catch) {
+            pr.catch(function () {
+              // Fallback por política de autoplay si el navegador bloquea con audio
+              v.muted = true;
+              card.classList.remove('is-unmuted');
+              if (muteBtn) muteBtn.setAttribute('aria-pressed', 'false');
+              var pr2 = v.play();
+              if (pr2 && pr2.catch) pr2.catch(function () {});
+            });
+          }
           trackEvent('reel_play', { id: card.dataset.reelId || '' });
         } else {
           v.pause();
@@ -868,17 +903,39 @@
   }
 
   function bindPlanRooms() {
-    var rooms = $$('.pbroom[data-room]');
-    var items = $$('.checklist li[data-room]');
-    function select(room) {
-      var key = room.getAttribute('data-room');
-      rooms.forEach(function (r) { r.classList.toggle('is-active', r === room); });
-      items.forEach(function (li) { li.classList.toggle('is-active', li.getAttribute('data-room') === key); });
-    }
-    rooms.forEach(function (room) {
-      room.addEventListener('click', function () { select(room); });
-      room.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(room); }
+    $$('.plan').forEach(function (panel) {
+      var rooms = $$('.pbroom[data-room]', panel);
+      var items = $$('.checklist li[data-room]', panel);
+      function select(room) {
+        var key = room.getAttribute('data-room');
+        rooms.forEach(function (r) { r.classList.toggle('is-active', r === room); });
+        items.forEach(function (li) { li.classList.toggle('is-active', li.getAttribute('data-room') === key); });
+      }
+      rooms.forEach(function (room) {
+        function activate() {
+          select(room);
+          if (room._modalData && window.__sw && typeof window.__sw.openModal === 'function') {
+            window.__sw.openModal(room._modalData);
+          }
+        }
+        room.addEventListener('click', activate);
+        room.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); activate(); }
+        });
+      });
+    });
+
+    $$('.plan__photo-btn').forEach(function (btn) {
+      btn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var pid = btn.getAttribute('data-plan-idx');
+        var idx = parseInt(btn.getAttribute('data-item-idx'), 10);
+        var niveles = (DATA && DATA.landing && DATA.landing.planos && DATA.landing.planos.niveles) || [];
+        var niv = niveles.filter(function (x) { return x.id === pid; })[0];
+        var it = niv && niv.lista && niv.lista[idx];
+        if (it && it.modal && window.__sw && typeof window.__sw.openModal === 'function') {
+          window.__sw.openModal(it.modal);
+        }
       });
     });
   }
